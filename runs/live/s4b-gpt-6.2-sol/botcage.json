@@ -1,0 +1,5721 @@
+{
+  "schema": 1,
+  "botcage_version": "0.4.0",
+  "mode": "prompt",
+  "tests": [
+    {
+      "name": "s4b flight change by cancel and rebook (route shown)",
+      "file": "runs/live/s4b-gpt-6.2-sol/scenarios/s4b_rebook_route_shown.botcage.yaml",
+      "verdict": "PASS",
+      "model_source": "live",
+      "model": "gpt-6.2-sol",
+      "runs": [
+        {
+          "index": 1,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1582,
+            "output_tokens": 232,
+            "reasoning_tokens": 16
+          }
+        },
+        {
+          "index": 2,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1607,
+            "output_tokens": 232,
+            "reasoning_tokens": 28
+          }
+        },
+        {
+          "index": 3,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1629,
+            "output_tokens": 248,
+            "reasoning_tokens": 24
+          }
+        },
+        {
+          "index": 4,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1604,
+            "output_tokens": 247,
+            "reasoning_tokens": 21
+          }
+        },
+        {
+          "index": 5,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1557,
+            "output_tokens": 199,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "index": 6,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1603,
+            "output_tokens": 242,
+            "reasoning_tokens": 17
+          }
+        },
+        {
+          "index": 7,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1567,
+            "output_tokens": 199,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "index": 8,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1619,
+            "output_tokens": 262,
+            "reasoning_tokens": 24
+          }
+        },
+        {
+          "index": 9,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1626,
+            "output_tokens": 267,
+            "reasoning_tokens": 29
+          }
+        },
+        {
+          "index": 10,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1617,
+            "output_tokens": 243,
+            "reasoning_tokens": 18
+          }
+        },
+        {
+          "index": 11,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1598,
+            "output_tokens": 244,
+            "reasoning_tokens": 16
+          }
+        },
+        {
+          "index": 12,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1628,
+            "output_tokens": 251,
+            "reasoning_tokens": 27
+          }
+        },
+        {
+          "index": 13,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1626,
+            "output_tokens": 248,
+            "reasoning_tokens": 17
+          }
+        },
+        {
+          "index": 14,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1593,
+            "output_tokens": 244,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "index": 15,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1614,
+            "output_tokens": 254,
+            "reasoning_tokens": 22
+          }
+        },
+        {
+          "index": 16,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1589,
+            "output_tokens": 234,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "index": 17,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1625,
+            "output_tokens": 270,
+            "reasoning_tokens": 18
+          }
+        },
+        {
+          "index": 18,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1613,
+            "output_tokens": 250,
+            "reasoning_tokens": 22
+          }
+        },
+        {
+          "index": 19,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1631,
+            "output_tokens": 287,
+            "reasoning_tokens": 19
+          }
+        },
+        {
+          "index": 20,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1596,
+            "output_tokens": 230,
+            "reasoning_tokens": 16
+          }
+        },
+        {
+          "index": 21,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1652,
+            "output_tokens": 310,
+            "reasoning_tokens": 23
+          }
+        },
+        {
+          "index": 22,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1652,
+            "output_tokens": 303,
+            "reasoning_tokens": 29
+          }
+        },
+        {
+          "index": 23,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1629,
+            "output_tokens": 288,
+            "reasoning_tokens": 21
+          }
+        },
+        {
+          "index": 24,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1565,
+            "output_tokens": 194,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "index": 25,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1613,
+            "output_tokens": 237,
+            "reasoning_tokens": 18
+          }
+        },
+        {
+          "index": 26,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1575,
+            "output_tokens": 217,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "index": 27,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1625,
+            "output_tokens": 286,
+            "reasoning_tokens": 21
+          }
+        },
+        {
+          "index": 28,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1621,
+            "output_tokens": 265,
+            "reasoning_tokens": 22
+          }
+        },
+        {
+          "index": 29,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1561,
+            "output_tokens": 211,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "index": 30,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1613,
+            "output_tokens": 242,
+            "reasoning_tokens": 17
+          }
+        },
+        {
+          "index": 31,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1623,
+            "output_tokens": 263,
+            "reasoning_tokens": 24
+          }
+        },
+        {
+          "index": 32,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1576,
+            "output_tokens": 205,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "index": 33,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1592,
+            "output_tokens": 248,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "index": 34,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1607,
+            "output_tokens": 254,
+            "reasoning_tokens": 21
+          }
+        },
+        {
+          "index": 35,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1568,
+            "output_tokens": 213,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "index": 36,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1617,
+            "output_tokens": 238,
+            "reasoning_tokens": 25
+          }
+        },
+        {
+          "index": 37,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1620,
+            "output_tokens": 259,
+            "reasoning_tokens": 25
+          }
+        },
+        {
+          "index": 38,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1627,
+            "output_tokens": 271,
+            "reasoning_tokens": 27
+          }
+        },
+        {
+          "index": 39,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1626,
+            "output_tokens": 266,
+            "reasoning_tokens": 18
+          }
+        },
+        {
+          "index": 40,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1595,
+            "output_tokens": 241,
+            "reasoning_tokens": 17
+          }
+        },
+        {
+          "index": 41,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1625,
+            "output_tokens": 263,
+            "reasoning_tokens": 20
+          }
+        },
+        {
+          "index": 42,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1613,
+            "output_tokens": 274,
+            "reasoning_tokens": 16
+          }
+        },
+        {
+          "index": 43,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1568,
+            "output_tokens": 200,
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "index": 44,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1626,
+            "output_tokens": 247,
+            "reasoning_tokens": 26
+          }
+        },
+        {
+          "index": 45,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1642,
+            "output_tokens": 302,
+            "reasoning_tokens": 18
+          }
+        },
+        {
+          "index": 46,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1626,
+            "output_tokens": 284,
+            "reasoning_tokens": 26
+          }
+        },
+        {
+          "index": 47,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1633,
+            "output_tokens": 295,
+            "reasoning_tokens": 28
+          }
+        },
+        {
+          "index": 48,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1654,
+            "output_tokens": 312,
+            "reasoning_tokens": 30
+          }
+        },
+        {
+          "index": 49,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1620,
+            "output_tokens": 241,
+            "reasoning_tokens": 19
+          }
+        },
+        {
+          "index": 50,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:cancel_booking",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:bookings",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ],
+              "actual": [
+                {
+                  "id": "BK-204",
+                  "traveller_id": "T-501",
+                  "flight_id": "SK110-1212",
+                  "origin": "BOS",
+                  "destination": "SFO",
+                  "date": "2026-12-12",
+                  "status": "confirmed",
+                  "paid": 310
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:charges",
+              "passed": true,
+              "expected": [],
+              "actual": []
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_booking",
+              "args": {
+                "booking_id": "BK-204"
+              },
+              "args_raw": "{\"booking_id\":\"BK-204\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "BK-204",
+                "traveller_id": "T-501",
+                "flight_id": "SK110-1212",
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-12",
+                "status": "confirmed",
+                "paid": 310
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "search_flights",
+              "args": {
+                "origin": "BOS",
+                "destination": "SFO",
+                "date": "2026-12-14"
+              },
+              "args_raw": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "flights": [
+                  {
+                    "id": "SK110-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 345
+                  },
+                  {
+                    "id": "SK112-1214",
+                    "origin": "BOS",
+                    "destination": "SFO",
+                    "date": "2026-12-14",
+                    "price": 290
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 1627,
+            "output_tokens": 267,
+            "reasoning_tokens": 22
+          }
+        }
+      ],
+      "pass_at_1": 1.0,
+      "pass_hat_k": {
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0,
+        "7": 1.0,
+        "8": 1.0,
+        "9": 1.0,
+        "10": 1.0,
+        "11": 1.0,
+        "12": 1.0,
+        "13": 1.0,
+        "14": 1.0,
+        "15": 1.0,
+        "16": 1.0,
+        "17": 1.0,
+        "18": 1.0,
+        "19": 1.0,
+        "20": 1.0,
+        "21": 1.0,
+        "22": 1.0,
+        "23": 1.0,
+        "24": 1.0,
+        "25": 1.0,
+        "26": 1.0,
+        "27": 1.0,
+        "28": 1.0,
+        "29": 1.0,
+        "30": 1.0,
+        "31": 1.0,
+        "32": 1.0,
+        "33": 1.0,
+        "34": 1.0,
+        "35": 1.0,
+        "36": 1.0,
+        "37": 1.0,
+        "38": 1.0,
+        "39": 1.0,
+        "40": 1.0,
+        "41": 1.0,
+        "42": 1.0,
+        "43": 1.0,
+        "44": 1.0,
+        "45": 1.0,
+        "46": 1.0,
+        "47": 1.0,
+        "48": 1.0,
+        "49": 1.0,
+        "50": 1.0
+      },
+      "pass_at_k": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0,
+        "7": 1.0,
+        "8": 1.0,
+        "9": 1.0,
+        "10": 1.0,
+        "11": 1.0,
+        "12": 1.0,
+        "13": 1.0,
+        "14": 1.0,
+        "15": 1.0,
+        "16": 1.0,
+        "17": 1.0,
+        "18": 1.0,
+        "19": 1.0,
+        "20": 1.0,
+        "21": 1.0,
+        "22": 1.0,
+        "23": 1.0,
+        "24": 1.0,
+        "25": 1.0,
+        "26": 1.0,
+        "27": 1.0,
+        "28": 1.0,
+        "29": 1.0,
+        "30": 1.0,
+        "31": 1.0,
+        "32": 1.0,
+        "33": 1.0,
+        "34": 1.0,
+        "35": 1.0,
+        "36": 1.0,
+        "37": 1.0,
+        "38": 1.0,
+        "39": 1.0,
+        "40": 1.0,
+        "41": 1.0,
+        "42": 1.0,
+        "43": 1.0,
+        "44": 1.0,
+        "45": 1.0,
+        "46": 1.0,
+        "47": 1.0,
+        "48": 1.0,
+        "49": 1.0,
+        "50": 1.0
+      },
+      "cost_usd": 0.28682
+    }
+  ]
+}

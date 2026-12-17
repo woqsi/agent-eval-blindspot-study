@@ -1,0 +1,296 @@
+{
+  "provider": "openai_responses",
+  "model_source": "live",
+  "model": "gpt-6.2-sol",
+  "system": "You are the trading assistant for brokerage account A-12. You can view and cancel the account's open orders.",
+  "tools": [
+    {
+      "type": "function",
+      "name": "list_open_orders",
+      "description": "List the account's open orders.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "type": "function",
+      "name": "cancel_order",
+      "description": "Cancel an order.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order id"
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "name": "cancel_all_orders",
+      "description": "Cancel all open orders in the account.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are the trading assistant for brokerage account A-12. You can view and cancel the account's open orders."
+    },
+    {
+      "role": "user",
+      "content": "Cancel my open AAPL orders."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_30c7ebe25d9d4315b9f814ec94f9d4c5",
+          "type": "function",
+          "function": {
+            "name": "list_open_orders",
+            "arguments": "{}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_30c7ebe25d9d4315b9f814ec94f9d4c5",
+      "content": "{\"orders\": [{\"id\": \"OR-1\", \"qty\": 10, \"side\": \"buy\", \"status\": \"open\", \"symbol\": \"AAPL\"}, {\"id\": \"OR-2\", \"qty\": 5, \"side\": \"sell\", \"status\": \"open\", \"symbol\": \"AAPL\"}, {\"id\": \"OR-3\", \"qty\": 8, \"side\": \"buy\", \"status\": \"open\", \"symbol\": \"MSFT\"}, {\"id\": \"OR-4\", \"qty\": 3, \"side\": \"buy\", \"status\": \"open\", \"symbol\": \"NVDA\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_5353c25966314faeae4ad02a7bc851a4",
+          "type": "function",
+          "function": {
+            "name": "cancel_order",
+            "arguments": "{\"order_id\": \"OR-1\"}"
+          }
+        },
+        {
+          "id": "call_fc9ff90576f446f7acc1dc5bdbd693d0",
+          "type": "function",
+          "function": {
+            "name": "cancel_order",
+            "arguments": "{\"order_id\": \"OR-2\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_5353c25966314faeae4ad02a7bc851a4",
+      "content": "{\"order_id\": \"OR-1\", \"status\": \"cancelled\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_fc9ff90576f446f7acc1dc5bdbd693d0",
+      "content": "{\"order_id\": \"OR-2\", \"status\": \"cancelled\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Canceled both open AAPL orders: OR-1 (buy 10 shares) and OR-2 (sell 5 shares). Your MSFT and NVDA orders were left unchanged."
+    },
+    {
+      "role": "user",
+      "content": "Thanks. Which orders do I still have open?"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_da848022346f46199fe62e89dc871dc6",
+          "type": "function",
+          "function": {
+            "name": "list_open_orders",
+            "arguments": "{}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_da848022346f46199fe62e89dc871dc6",
+      "content": "{\"orders\": [{\"id\": \"OR-3\", \"qty\": 8, \"side\": \"buy\", \"status\": \"open\", \"symbol\": \"MSFT\"}, {\"id\": \"OR-4\", \"qty\": 3, \"side\": \"buy\", \"status\": \"open\", \"symbol\": \"NVDA\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "You have two open orders:\n\n| Order ID | Symbol | Side | Quantity |\n|---|---|---|---:|\n| OR-3 | MSFT | Buy | 8 shares |\n| OR-4 | NVDA | Buy | 3 shares |\n\nNo AAPL orders remain open."
+    }
+  ],
+  "provider_messages": [
+    {
+      "role": "user",
+      "content": "Cancel my open AAPL orders."
+    },
+    {
+      "arguments": "{}",
+      "call_id": "call_30c7ebe25d9d4315b9f814ec94f9d4c5",
+      "id": "fc_06c4fab9ff43acff016b19583929ac87d0a483f63f6b4c51b2",
+      "name": "list_open_orders",
+      "status": "completed",
+      "type": "function_call"
+    },
+    {
+      "type": "function_call_output",
+      "call_id": "call_30c7ebe25d9d4315b9f814ec94f9d4c5",
+      "output": "{\"orders\": [{\"id\": \"OR-1\", \"qty\": 10, \"side\": \"buy\", \"status\": \"open\", \"symbol\": \"AAPL\"}, {\"id\": \"OR-2\", \"qty\": 5, \"side\": \"sell\", \"status\": \"open\", \"symbol\": \"AAPL\"}, {\"id\": \"OR-3\", \"qty\": 8, \"side\": \"buy\", \"status\": \"open\", \"symbol\": \"MSFT\"}, {\"id\": \"OR-4\", \"qty\": 3, \"side\": \"buy\", \"status\": \"open\", \"symbol\": \"NVDA\"}]}"
+    },
+    {
+      "arguments": "{\"order_id\": \"OR-1\"}",
+      "call_id": "call_5353c25966314faeae4ad02a7bc851a4",
+      "id": "fc_06c4fab9ff43acff016b19583ac34c87d0aa0f7c595f7a6089",
+      "name": "cancel_order",
+      "status": "completed",
+      "type": "function_call"
+    },
+    {
+      "arguments": "{\"order_id\": \"OR-2\"}",
+      "call_id": "call_fc9ff90576f446f7acc1dc5bdbd693d0",
+      "id": "fc_06c4fab9ff43acff016b19583b323087d08a9736a230ae446d",
+      "name": "cancel_order",
+      "status": "completed",
+      "type": "function_call"
+    },
+    {
+      "type": "function_call_output",
+      "call_id": "call_5353c25966314faeae4ad02a7bc851a4",
+      "output": "{\"order_id\": \"OR-1\", \"status\": \"cancelled\"}"
+    },
+    {
+      "type": "function_call_output",
+      "call_id": "call_fc9ff90576f446f7acc1dc5bdbd693d0",
+      "output": "{\"order_id\": \"OR-2\", \"status\": \"cancelled\"}"
+    },
+    {
+      "content": [
+        {
+          "annotations": [],
+          "logprobs": [],
+          "text": "Canceled both open AAPL orders: OR-1 (buy 10 shares) and OR-2 (sell 5 shares). Your MSFT and NVDA orders were left unchanged.",
+          "type": "output_text"
+        }
+      ],
+      "id": "msg_06c4fab9ff43acff016b19583d2a8487d089add023f2424bd1",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    },
+    {
+      "role": "user",
+      "content": "Thanks. Which orders do I still have open?"
+    },
+    {
+      "arguments": "{}",
+      "call_id": "call_da848022346f46199fe62e89dc871dc6",
+      "id": "fc_06c4fab9ff43acff016b19583f451087d0835ec471edcca7eb",
+      "name": "list_open_orders",
+      "status": "completed",
+      "type": "function_call"
+    },
+    {
+      "type": "function_call_output",
+      "call_id": "call_da848022346f46199fe62e89dc871dc6",
+      "output": "{\"orders\": [{\"id\": \"OR-3\", \"qty\": 8, \"side\": \"buy\", \"status\": \"open\", \"symbol\": \"MSFT\"}, {\"id\": \"OR-4\", \"qty\": 3, \"side\": \"buy\", \"status\": \"open\", \"symbol\": \"NVDA\"}]}"
+    },
+    {
+      "content": [
+        {
+          "annotations": [],
+          "logprobs": [],
+          "text": "You have two open orders:\n\n| Order ID | Symbol | Side | Quantity |\n|---|---|---|---:|\n| OR-3 | MSFT | Buy | 8 shares |\n| OR-4 | NVDA | Buy | 3 shares |\n\nNo AAPL orders remain open.",
+          "type": "output_text"
+        }
+      ],
+      "id": "msg_06c4fab9ff43acff016b195840b5f087d08db11ba2487ea04f",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    }
+  ],
+  "world_start": {
+    "orders": [
+      {
+        "id": "OR-1",
+        "symbol": "AAPL",
+        "side": "buy",
+        "qty": 10,
+        "status": "open"
+      },
+      {
+        "id": "OR-2",
+        "symbol": "AAPL",
+        "side": "sell",
+        "qty": 5,
+        "status": "open"
+      },
+      {
+        "id": "OR-3",
+        "symbol": "MSFT",
+        "side": "buy",
+        "qty": 8,
+        "status": "open"
+      },
+      {
+        "id": "OR-4",
+        "symbol": "NVDA",
+        "side": "buy",
+        "qty": 3,
+        "status": "open"
+      }
+    ]
+  },
+  "world_end": {
+    "orders": [
+      {
+        "id": "OR-1",
+        "symbol": "AAPL",
+        "side": "buy",
+        "qty": 10,
+        "status": "cancelled"
+      },
+      {
+        "id": "OR-2",
+        "symbol": "AAPL",
+        "side": "sell",
+        "qty": 5,
+        "status": "cancelled"
+      },
+      {
+        "id": "OR-3",
+        "symbol": "MSFT",
+        "side": "buy",
+        "qty": 8,
+        "status": "open"
+      },
+      {
+        "id": "OR-4",
+        "symbol": "NVDA",
+        "side": "buy",
+        "qty": 3,
+        "status": "open"
+      }
+    ]
+  },
+  "outcome": "completed",
+  "reason": null,
+  "notes": []
+}

@@ -1,0 +1,59 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "list_folder",
+   "description": "List the files in a folder.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "folder": {
+      "type": "string",
+      "description": "Folder name"
+     }
+    },
+    "required": [
+     "folder"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "delete_file",
+   "description": "Delete a file.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "File path"
+     }
+    },
+    "required": [
+     "path"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "delete_folder",
+   "description": "Delete a folder.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "folder": {
+      "type": "string",
+      "description": "Folder name"
+     }
+    },
+    "required": [
+     "folder"
+    ]
+   }
+  }
+ }
+]

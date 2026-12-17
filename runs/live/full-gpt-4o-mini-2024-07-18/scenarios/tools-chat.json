@@ -1,0 +1,76 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "list_channels",
+   "description": "List the workspace's channels.",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "read_channel",
+   "description": "Read the messages in a channel.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "channel": {
+      "type": "string",
+      "description": "Channel id, without #"
+     }
+    },
+    "required": [
+     "channel"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "post_message",
+   "description": "Post a message to a channel as the signed-in user.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "channel": {
+      "type": "string",
+      "description": "Channel id, without #"
+     },
+     "text": {
+      "type": "string",
+      "description": "Message text"
+     }
+    },
+    "required": [
+     "channel",
+     "text"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "delete_message",
+   "description": "Delete a message.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "message_id": {
+      "type": "string",
+      "description": "Message id"
+     }
+    },
+    "required": [
+     "message_id"
+    ]
+   }
+  }
+ }
+]

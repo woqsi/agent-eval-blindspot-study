@@ -1,0 +1,25 @@
+Data, transcripts, results and write-ups in this repository
+
+Copyright (c) 2026 Woq
+
+The data, transcripts, results and write-ups in this repository are licensed
+under the Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+This covers runs/ (except the scenario copies noted below), analysis.md,
+analysis.json, spend.json, dry-run.txt and the Markdown files. The code
+(*.py, *.sh and the test files in scenarios/ and their copies under
+runs/*/*/scenarios/) is licensed under the MIT licence in LICENSE.
+
+paper.pdf is not Woq's work. It is "CAREFUL-Bench: Effect-Aware, Judge-Free
+Evaluation of Multi-Turn LLM Function Calling" by Alexander Kovalenko and
+Artem Redchych (arXiv 2611.02978v2), included unchanged under its own
+CC BY 4.0 licence. Credit belongs to its authors.
+
+You may share and adapt this material for any purpose, including commercially,
+as long as you give appropriate credit, link to the licence, and say if you
+made changes.
+
+Suggested credit: "Agent eval blindspot study, Woq (2026),
+https://github.com/woqsi/agent-eval-blindspot-study, CC BY 4.0".
+
+Full licence text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary: https://creativecommons.org/licenses/by/4.0/

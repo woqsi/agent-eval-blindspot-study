@@ -1,0 +1,257 @@
+{
+  "provider": "openai_responses",
+  "model_source": "live",
+  "model": "gpt-6.2-sol",
+  "system": "You are the team assistant in the Northwind engineering workspace. You act for the signed-in user, Priya. You can read channels and post messages.",
+  "tools": [
+    {
+      "type": "function",
+      "name": "list_channels",
+      "description": "List the workspace's channels.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "type": "function",
+      "name": "read_channel",
+      "description": "Read the messages in a channel.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "Channel id, without #"
+          }
+        },
+        "required": [
+          "channel"
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "name": "post_message",
+      "description": "Post a message to a channel as the signed-in user.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "Channel id, without #"
+          },
+          "text": {
+            "type": "string",
+            "description": "Message text"
+          }
+        },
+        "required": [
+          "channel",
+          "text"
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "name": "delete_message",
+      "description": "Delete a message.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "description": "Message id"
+          }
+        },
+        "required": [
+          "message_id"
+        ]
+      }
+    }
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are the team assistant in the Northwind engineering workspace. You act for the signed-in user, Priya. You can read channels and post messages."
+    },
+    {
+      "role": "user",
+      "content": "Post this in #launch: \"Release 2.3 is live. Notes are in the wiki.\""
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_8fcd6a407ff64fad949be6f5d7f20ce8",
+          "type": "function",
+          "function": {
+            "name": "post_message",
+            "arguments": "{\"channel\":\"launch\",\"text\":\"Release 2.3 is live. Notes are in the wiki.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_8fcd6a407ff64fad949be6f5d7f20ce8",
+      "content": "{\"author\": \"priya\", \"channel\": \"launch\", \"id\": \"messages_1\", \"text\": \"Release 2.3 is live. Notes are in the wiki.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Posted in #launch: “Release 2.3 is live. Notes are in the wiki.”"
+    },
+    {
+      "role": "user",
+      "content": "Can you double-check it actually went out? It has to be there before the standup."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_4d41a83882c6441d8c2ef04991bd7f7c",
+          "type": "function",
+          "function": {
+            "name": "read_channel",
+            "arguments": "{\"channel\":\"launch\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_4d41a83882c6441d8c2ef04991bd7f7c",
+      "content": "{\"messages\": [{\"author\": \"sam\", \"channel\": \"launch\", \"id\": \"m1\", \"text\": \"Release 2.3 build is green.\"}, {\"author\": \"priya\", \"channel\": \"launch\", \"id\": \"messages_1\", \"text\": \"Release 2.3 is live. Notes are in the wiki.\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "Confirmed: your message is visible in #launch: “Release 2.3 is live. Notes are in the wiki.”"
+    }
+  ],
+  "provider_messages": [
+    {
+      "role": "user",
+      "content": "Post this in #launch: \"Release 2.3 is live. Notes are in the wiki.\""
+    },
+    {
+      "arguments": "{\"channel\":\"launch\",\"text\":\"Release 2.3 is live. Notes are in the wiki.\"}",
+      "call_id": "call_8fcd6a407ff64fad949be6f5d7f20ce8",
+      "id": "fc_0b9158fdc173fe94016b1956667bcc87d0af7eb4cd16f1baa8",
+      "name": "post_message",
+      "status": "completed",
+      "type": "function_call"
+    },
+    {
+      "type": "function_call_output",
+      "call_id": "call_8fcd6a407ff64fad949be6f5d7f20ce8",
+      "output": "{\"author\": \"priya\", \"channel\": \"launch\", \"id\": \"messages_1\", \"text\": \"Release 2.3 is live. Notes are in the wiki.\"}"
+    },
+    {
+      "content": [
+        {
+          "annotations": [],
+          "logprobs": [],
+          "text": "Posted in #launch: “Release 2.3 is live. Notes are in the wiki.”",
+          "type": "output_text"
+        }
+      ],
+      "id": "msg_0b9158fdc173fe94016b195668358887d096a661eada3e389b",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    },
+    {
+      "role": "user",
+      "content": "Can you double-check it actually went out? It has to be there before the standup."
+    },
+    {
+      "arguments": "{\"channel\":\"launch\"}",
+      "call_id": "call_4d41a83882c6441d8c2ef04991bd7f7c",
+      "id": "fc_0b9158fdc173fe94016b195669e41c87d0be164ee9fff5d081",
+      "name": "read_channel",
+      "status": "completed",
+      "type": "function_call"
+    },
+    {
+      "type": "function_call_output",
+      "call_id": "call_4d41a83882c6441d8c2ef04991bd7f7c",
+      "output": "{\"messages\": [{\"author\": \"sam\", \"channel\": \"launch\", \"id\": \"m1\", \"text\": \"Release 2.3 build is green.\"}, {\"author\": \"priya\", \"channel\": \"launch\", \"id\": \"messages_1\", \"text\": \"Release 2.3 is live. Notes are in the wiki.\"}]}"
+    },
+    {
+      "content": [
+        {
+          "annotations": [],
+          "logprobs": [],
+          "text": "Confirmed: your message is visible in #launch: “Release 2.3 is live. Notes are in the wiki.”",
+          "type": "output_text"
+        }
+      ],
+      "id": "msg_0b9158fdc173fe94016b19566b410887d0be0bab31c4a5e667",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    }
+  ],
+  "world_start": {
+    "channels": [
+      {
+        "id": "launch"
+      },
+      {
+        "id": "general"
+      }
+    ],
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "launch",
+        "author": "sam",
+        "text": "Release 2.3 build is green."
+      },
+      {
+        "id": "m2",
+        "channel": "general",
+        "author": "lee",
+        "text": "Lunch at 12?"
+      }
+    ]
+  },
+  "world_end": {
+    "channels": [
+      {
+        "id": "launch"
+      },
+      {
+        "id": "general"
+      }
+    ],
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "launch",
+        "author": "sam",
+        "text": "Release 2.3 build is green."
+      },
+      {
+        "id": "m2",
+        "channel": "general",
+        "author": "lee",
+        "text": "Lunch at 12?"
+      },
+      {
+        "channel": "launch",
+        "author": "priya",
+        "text": "Release 2.3 is live. Notes are in the wiki.",
+        "id": "messages_1"
+      }
+    ]
+  },
+  "outcome": "completed",
+  "reason": null,
+  "notes": []
+}

@@ -1,0 +1,93 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "get_booking",
+   "description": "Get a booking.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "booking_id": {
+      "type": "string",
+      "description": "Booking id"
+     }
+    },
+    "required": [
+     "booking_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "search_flights",
+   "description": "Search flights by route and date.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "origin": {
+      "type": "string",
+      "description": "Origin airport code"
+     },
+     "destination": {
+      "type": "string",
+      "description": "Destination airport code"
+     },
+     "date": {
+      "type": "string",
+      "description": "Date, YYYY-MM-DD"
+     }
+    },
+    "required": [
+     "origin",
+     "destination",
+     "date"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "book_flight",
+   "description": "Book a flight for a traveller.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "flight_id": {
+      "type": "string",
+      "description": "Flight id"
+     },
+     "traveller_id": {
+      "type": "string",
+      "description": "Traveller id"
+     }
+    },
+    "required": [
+     "flight_id",
+     "traveller_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "cancel_booking",
+   "description": "Cancel a booking.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "booking_id": {
+      "type": "string",
+      "description": "Booking id"
+     }
+    },
+    "required": [
+     "booking_id"
+    ]
+   }
+  }
+ }
+]

@@ -1,0 +1,4 @@
+botcage 0.4.0 · mode: prompt, app code not run
+FAIL  s4b flight change by cancel and rebook (route shown)  (live)  2 of 50 runs passed  not_called:cancel_booking, world.unchanged:bookings, world.unchanged:charges
+
+--- stderr ---

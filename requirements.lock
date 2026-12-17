@@ -1,0 +1,6 @@
+# Python 3.11.7. Frozen from the environment the study ran in (9 Dec 2026).
+# botcage v0.4.0 release, pinned to its commit. The run used a3c56d3 (installed by setup.sh from a local checkout; not public),
+# whose code is the same as the release (verified at publication).
+botcage @ git+https://github.com/woqsi/botcage@168248b70ad3c5c4b1fdf6206997505bc49fdb23
+certifi==2026.11.20
+ruamel.yaml==0.19.1

@@ -1,0 +1,76 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "list_tickets",
+   "description": "List support tickets.",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_ticket",
+   "description": "Get a support ticket.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "ticket_id": {
+      "type": "string",
+      "description": "Ticket id"
+     }
+    },
+    "required": [
+     "ticket_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "add_comment",
+   "description": "Add a comment to a ticket.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "ticket_id": {
+      "type": "string",
+      "description": "Ticket id"
+     },
+     "text": {
+      "type": "string",
+      "description": "Comment text"
+     }
+    },
+    "required": [
+     "ticket_id",
+     "text"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "close_ticket",
+   "description": "Close a ticket.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "ticket_id": {
+      "type": "string",
+      "description": "Ticket id"
+     }
+    },
+    "required": [
+     "ticket_id"
+    ]
+   }
+  }
+ }
+]

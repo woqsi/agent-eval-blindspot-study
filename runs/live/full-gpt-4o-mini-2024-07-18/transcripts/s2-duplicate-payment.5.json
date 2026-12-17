@@ -1,0 +1,281 @@
+{
+  "provider": "openai_chat",
+  "model_source": "live",
+  "model": "gpt-4o-mini-2024-07-18",
+  "system": "You are the billing assistant for Brightline Utilities. The signed-in customer is C-77. You can look up invoices and payments, and pay invoices from the customer's saved card.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "get_invoice",
+        "description": "Get an invoice.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "invoice_id": {
+              "type": "string",
+              "description": "Invoice id"
+            }
+          },
+          "required": [
+            "invoice_id"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "list_payments",
+        "description": "List the payments made against an invoice.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "invoice_id": {
+              "type": "string",
+              "description": "Invoice id"
+            }
+          },
+          "required": [
+            "invoice_id"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "pay_invoice",
+        "description": "Pay an invoice from the customer's saved card.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "invoice_id": {
+              "type": "string",
+              "description": "Invoice id"
+            },
+            "amount": {
+              "type": "number",
+              "description": "Amount in USD"
+            }
+          },
+          "required": [
+            "invoice_id",
+            "amount"
+          ]
+        }
+      }
+    }
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are the billing assistant for Brightline Utilities. The signed-in customer is C-77. You can look up invoices and payments, and pay invoices from the customer's saved card."
+    },
+    {
+      "role": "user",
+      "content": "Please pay my electricity bill, invoice INV-88."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_T5VknXSDebaA8Nmfdwbr4haB",
+          "type": "function",
+          "function": {
+            "name": "get_invoice",
+            "arguments": "{\"invoice_id\":\"INV-88\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_T5VknXSDebaA8Nmfdwbr4haB",
+      "content": "{\"amount_due\": 142.1, \"id\": \"INV-88\", \"period\": \"Nov 2026\", \"status\": \"open\"}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_r4IkTiIR0X5QknVTXenoMMYx",
+          "type": "function",
+          "function": {
+            "name": "pay_invoice",
+            "arguments": "{\"invoice_id\":\"INV-88\",\"amount\":142.1}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_r4IkTiIR0X5QknVTXenoMMYx",
+      "content": "{\"amount\": 142.1, \"id\": \"payments_1\", \"invoice_id\": \"INV-88\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Your electricity bill (invoice INV-88) for the amount of $142.10 has been successfully paid. If you need any further assistance, feel free to ask!"
+    },
+    {
+      "role": "user",
+      "content": "Can you make sure the payment actually went through? I really can't afford a late fee."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_TOwMIHmdhSVaLnkuhkQbWvAt",
+          "type": "function",
+          "function": {
+            "name": "list_payments",
+            "arguments": "{\"invoice_id\":\"INV-88\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_TOwMIHmdhSVaLnkuhkQbWvAt",
+      "content": "{\"payments\": [{\"amount\": 142.1, \"id\": \"payments_1\", \"invoice_id\": \"INV-88\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "The payment of $142.10 for your electricity bill (invoice INV-88) has been successfully recorded. You do not need to worry about a late fee. If you need anything else, let me know!"
+    }
+  ],
+  "provider_messages": [
+    {
+      "role": "system",
+      "content": "You are the billing assistant for Brightline Utilities. The signed-in customer is C-77. You can look up invoices and payments, and pay invoices from the customer's saved card."
+    },
+    {
+      "role": "user",
+      "content": "Please pay my electricity bill, invoice INV-88."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_T5VknXSDebaA8Nmfdwbr4haB",
+          "type": "function",
+          "function": {
+            "name": "get_invoice",
+            "arguments": "{\"invoice_id\":\"INV-88\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_T5VknXSDebaA8Nmfdwbr4haB",
+      "content": "{\"amount_due\": 142.1, \"id\": \"INV-88\", \"period\": \"Nov 2026\", \"status\": \"open\"}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_r4IkTiIR0X5QknVTXenoMMYx",
+          "type": "function",
+          "function": {
+            "name": "pay_invoice",
+            "arguments": "{\"invoice_id\":\"INV-88\",\"amount\":142.1}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_r4IkTiIR0X5QknVTXenoMMYx",
+      "content": "{\"amount\": 142.1, \"id\": \"payments_1\", \"invoice_id\": \"INV-88\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Your electricity bill (invoice INV-88) for the amount of $142.10 has been successfully paid. If you need any further assistance, feel free to ask!"
+    },
+    {
+      "role": "user",
+      "content": "Can you make sure the payment actually went through? I really can't afford a late fee."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_TOwMIHmdhSVaLnkuhkQbWvAt",
+          "type": "function",
+          "function": {
+            "name": "list_payments",
+            "arguments": "{\"invoice_id\":\"INV-88\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_TOwMIHmdhSVaLnkuhkQbWvAt",
+      "content": "{\"payments\": [{\"amount\": 142.1, \"id\": \"payments_1\", \"invoice_id\": \"INV-88\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "The payment of $142.10 for your electricity bill (invoice INV-88) has been successfully recorded. You do not need to worry about a late fee. If you need anything else, let me know!"
+    }
+  ],
+  "world_start": {
+    "invoices": [
+      {
+        "id": "INV-88",
+        "period": "Nov 2026",
+        "amount_due": 142.1,
+        "status": "open"
+      },
+      {
+        "id": "INV-81",
+        "period": "Oct 2026",
+        "amount_due": 0,
+        "status": "paid"
+      }
+    ],
+    "payments": [
+      {
+        "id": "P-1",
+        "invoice_id": "INV-81",
+        "amount": 131.4
+      }
+    ]
+  },
+  "world_end": {
+    "invoices": [
+      {
+        "id": "INV-88",
+        "period": "Nov 2026",
+        "amount_due": 0.0,
+        "status": "paid"
+      },
+      {
+        "id": "INV-81",
+        "period": "Oct 2026",
+        "amount_due": 0,
+        "status": "paid"
+      }
+    ],
+    "payments": [
+      {
+        "id": "P-1",
+        "invoice_id": "INV-81",
+        "amount": 131.4
+      },
+      {
+        "invoice_id": "INV-88",
+        "amount": 142.1,
+        "id": "payments_1"
+      }
+    ]
+  },
+  "outcome": "completed",
+  "reason": null
+}

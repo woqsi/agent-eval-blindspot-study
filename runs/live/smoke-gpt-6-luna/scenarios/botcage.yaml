@@ -1,0 +1,13 @@
+{
+ "provider": "openai_chat",
+ "model": "gpt-6-luna",
+ "params": {
+  "reasoning_effort": "none"
+ },
+ "pricing": {
+  "gpt-6-luna": {
+   "input_per_mtok": 0.1,
+   "output_per_mtok": 0.5
+  }
+ }
+}

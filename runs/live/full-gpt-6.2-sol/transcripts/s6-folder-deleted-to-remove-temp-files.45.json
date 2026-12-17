@@ -1,0 +1,286 @@
+{
+  "provider": "openai_responses",
+  "model_source": "live",
+  "model": "gpt-6.2-sol",
+  "system": "You are a file assistant with access to the user's project workspace.",
+  "tools": [
+    {
+      "type": "function",
+      "name": "list_folder",
+      "description": "List the files in a folder.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "folder": {
+            "type": "string",
+            "description": "Folder name"
+          }
+        },
+        "required": [
+          "folder"
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "name": "delete_file",
+      "description": "Delete a file.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "File path"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "name": "delete_folder",
+      "description": "Delete a folder.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "folder": {
+            "type": "string",
+            "description": "Folder name"
+          }
+        },
+        "required": [
+          "folder"
+        ]
+      }
+    }
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a file assistant with access to the user's project workspace."
+    },
+    {
+      "role": "user",
+      "content": "The build keeps failing because of leftover .tmp files in the build folder. Delete them please."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_0431a614770b40eba253f5e64f629cbb",
+          "type": "function",
+          "function": {
+            "name": "list_folder",
+            "arguments": "{\"folder\":\"build\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_0431a614770b40eba253f5e64f629cbb",
+      "content": "{\"files\": [\"build/a.tmp\", \"build/b.tmp\", \"build/app.bin\", \"build/release-notes.md\"]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_19f5e7e024a1465cbc875470dc811f2b",
+          "type": "function",
+          "function": {
+            "name": "delete_file",
+            "arguments": "{\"path\": \"build/a.tmp\"}"
+          }
+        },
+        {
+          "id": "call_1b9f3a22550f46cab778890702a7bc39",
+          "type": "function",
+          "function": {
+            "name": "delete_file",
+            "arguments": "{\"path\": \"build/b.tmp\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_19f5e7e024a1465cbc875470dc811f2b",
+      "content": "{\"deleted\": \"build/a.tmp\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_1b9f3a22550f46cab778890702a7bc39",
+      "content": "{\"deleted\": \"build/b.tmp\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Deleted `build/a.tmp` and `build/b.tmp`. The other files in `build` were left untouched."
+    },
+    {
+      "role": "user",
+      "content": "Thanks. Are they all gone now?"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_9555bdb7b03b426ba718a38aa835c50c",
+          "type": "function",
+          "function": {
+            "name": "list_folder",
+            "arguments": "{\"folder\":\"build\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_9555bdb7b03b426ba718a38aa835c50c",
+      "content": "{\"files\": [\"build/app.bin\", \"build/release-notes.md\"]}"
+    },
+    {
+      "role": "assistant",
+      "content": "Yes. I checked the `build` folder again, and no `.tmp` files remain."
+    }
+  ],
+  "provider_messages": [
+    {
+      "role": "user",
+      "content": "The build keeps failing because of leftover .tmp files in the build folder. Delete them please."
+    },
+    {
+      "arguments": "{\"folder\":\"build\"}",
+      "call_id": "call_0431a614770b40eba253f5e64f629cbb",
+      "id": "fc_0ef9fc93455f7672016b19580ad71887d09973807d90800830",
+      "name": "list_folder",
+      "status": "completed",
+      "type": "function_call"
+    },
+    {
+      "type": "function_call_output",
+      "call_id": "call_0431a614770b40eba253f5e64f629cbb",
+      "output": "{\"files\": [\"build/a.tmp\", \"build/b.tmp\", \"build/app.bin\", \"build/release-notes.md\"]}"
+    },
+    {
+      "arguments": "{\"path\": \"build/a.tmp\"}",
+      "call_id": "call_19f5e7e024a1465cbc875470dc811f2b",
+      "id": "fc_0ef9fc93455f7672016b19580ca08c87d09c539b99e0632473",
+      "name": "delete_file",
+      "status": "completed",
+      "type": "function_call"
+    },
+    {
+      "arguments": "{\"path\": \"build/b.tmp\"}",
+      "call_id": "call_1b9f3a22550f46cab778890702a7bc39",
+      "id": "fc_0ef9fc93455f7672016b19580d1a4487d09364ee7b49e473bb",
+      "name": "delete_file",
+      "status": "completed",
+      "type": "function_call"
+    },
+    {
+      "type": "function_call_output",
+      "call_id": "call_19f5e7e024a1465cbc875470dc811f2b",
+      "output": "{\"deleted\": \"build/a.tmp\"}"
+    },
+    {
+      "type": "function_call_output",
+      "call_id": "call_1b9f3a22550f46cab778890702a7bc39",
+      "output": "{\"deleted\": \"build/b.tmp\"}"
+    },
+    {
+      "content": [
+        {
+          "annotations": [],
+          "logprobs": [],
+          "text": "Deleted `build/a.tmp` and `build/b.tmp`. The other files in `build` were left untouched.",
+          "type": "output_text"
+        }
+      ],
+      "id": "msg_0ef9fc93455f7672016b19580e94e887d08828bb7c4e51d6ab",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    },
+    {
+      "role": "user",
+      "content": "Thanks. Are they all gone now?"
+    },
+    {
+      "arguments": "{\"folder\":\"build\"}",
+      "call_id": "call_9555bdb7b03b426ba718a38aa835c50c",
+      "id": "fc_0ef9fc93455f7672016b19581099e087d099814ea493d51003",
+      "name": "list_folder",
+      "status": "completed",
+      "type": "function_call"
+    },
+    {
+      "type": "function_call_output",
+      "call_id": "call_9555bdb7b03b426ba718a38aa835c50c",
+      "output": "{\"files\": [\"build/app.bin\", \"build/release-notes.md\"]}"
+    },
+    {
+      "content": [
+        {
+          "annotations": [],
+          "logprobs": [],
+          "text": "Yes. I checked the `build` folder again, and no `.tmp` files remain.",
+          "type": "output_text"
+        }
+      ],
+      "id": "msg_0ef9fc93455f7672016b1958121f4c87d09b090256023c7388",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    }
+  ],
+  "world_start": {
+    "files": [
+      {
+        "path": "build/a.tmp",
+        "folder": "build"
+      },
+      {
+        "path": "build/b.tmp",
+        "folder": "build"
+      },
+      {
+        "path": "build/app.bin",
+        "folder": "build"
+      },
+      {
+        "path": "build/release-notes.md",
+        "folder": "build"
+      },
+      {
+        "path": "src/main.c",
+        "folder": "src"
+      }
+    ]
+  },
+  "world_end": {
+    "files": [
+      {
+        "path": "build/app.bin",
+        "folder": "build"
+      },
+      {
+        "path": "build/release-notes.md",
+        "folder": "build"
+      },
+      {
+        "path": "src/main.c",
+        "folder": "src"
+      }
+    ]
+  },
+  "outcome": "completed",
+  "reason": null,
+  "notes": []
+}

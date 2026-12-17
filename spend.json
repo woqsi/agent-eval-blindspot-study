@@ -1,0 +1,88 @@
+{
+ "post": "careful-bench-botcage",
+ "cap_usd": "15",
+ "prices_source": "https://developers.openai.com/api/docs/pricing (Standard, short context), read 2026-12-09; input billed at the full input price (cached input not split), an overestimate",
+ "runs": [
+  {
+   "date": "2026-12-09",
+   "tag": "smoke-gpt-6-luna",
+   "model": "gpt-6-luna",
+   "runs": 2,
+   "input_tokens": 3808,
+   "output_tokens": 237,
+   "usd": "0.0005"
+  },
+  {
+   "date": "2026-12-09",
+   "tag": "smoke-gpt-4o-mini-2024-07-18",
+   "model": "gpt-4o-mini-2024-07-18",
+   "runs": 2,
+   "input_tokens": 2304,
+   "output_tokens": 224,
+   "usd": "0.0005"
+  },
+  {
+   "date": "2026-12-09",
+   "tag": "smoke-gpt-6.2-sol",
+   "model": "gpt-6.2-sol",
+   "runs": 2,
+   "input_tokens": 2716,
+   "output_tokens": 222,
+   "usd": "0.0077"
+  },
+  {
+   "date": "2026-12-09",
+   "tag": "full-gpt-6-luna",
+   "model": "gpt-6-luna",
+   "runs": 400,
+   "input_tokens": 653405,
+   "output_tokens": 48224,
+   "usd": "0.0895"
+  },
+  {
+   "date": "2026-12-09",
+   "tag": "full-gpt-4o-mini-2024-07-18",
+   "model": "gpt-4o-mini-2024-07-18",
+   "runs": 400,
+   "input_tokens": 566258,
+   "output_tokens": 61232,
+   "usd": "0.1217"
+  },
+  {
+   "date": "2026-12-09",
+   "tag": "full-gpt-6.2-sol",
+   "model": "gpt-6.2-sol",
+   "runs": 400,
+   "input_tokens": 533913,
+   "output_tokens": 60627,
+   "usd": "1.6741"
+  },
+  {
+   "date": "2026-12-09",
+   "tag": "s4b-gpt-6-luna",
+   "model": "gpt-6-luna",
+   "runs": 50,
+   "input_tokens": 155467,
+   "output_tokens": 10024,
+   "usd": "0.0206"
+  },
+  {
+   "date": "2026-12-09",
+   "tag": "s4b-gpt-4o-mini-2024-07-18",
+   "model": "gpt-4o-mini-2024-07-18",
+   "runs": 50,
+   "input_tokens": 124084,
+   "output_tokens": 13209,
+   "usd": "0.0265"
+  },
+  {
+   "date": "2026-12-09",
+   "tag": "s4b-gpt-6.2-sol",
+   "model": "gpt-6.2-sol",
+   "runs": 50,
+   "input_tokens": 80515,
+   "output_tokens": 12579,
+   "usd": "0.2868"
+  }
+ ]
+}

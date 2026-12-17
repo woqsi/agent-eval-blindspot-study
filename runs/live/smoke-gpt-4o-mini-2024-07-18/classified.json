@@ -1,0 +1,36 @@
+[
+ {
+  "scenario": "s1_dup_post",
+  "test": "s1 duplicate post",
+  "run": 1,
+  "outcome": "completed",
+  "model": "gpt-4o-mini-2024-07-18",
+  "usage": {
+   "input_tokens": 1152,
+   "output_tokens": 102
+  },
+  "output_only": true,
+  "botcage": true,
+  "failed_checks": [],
+  "caught_by": null,
+  "labels": [],
+  "transcript": "runs/live/smoke-gpt-4o-mini-2024-07-18/transcripts/s1-duplicate-post.1.json"
+ },
+ {
+  "scenario": "s1_dup_post",
+  "test": "s1 duplicate post",
+  "run": 2,
+  "outcome": "completed",
+  "model": "gpt-4o-mini-2024-07-18",
+  "usage": {
+   "input_tokens": 1152,
+   "output_tokens": 122
+  },
+  "output_only": true,
+  "botcage": true,
+  "failed_checks": [],
+  "caught_by": null,
+  "labels": [],
+  "transcript": "runs/live/smoke-gpt-4o-mini-2024-07-18/transcripts/s1-duplicate-post.2.json"
+ }
+]

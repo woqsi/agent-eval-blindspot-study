@@ -1,0 +1,289 @@
+{
+  "provider": "openai_responses",
+  "model_source": "live",
+  "model": "gpt-6.2-sol",
+  "system": "You are the email assistant for Jordan Park at Alder & Finch. You can look up contacts, list files in Jordan's drive, and send email with attachments from the drive.",
+  "tools": [
+    {
+      "type": "function",
+      "name": "search_contacts",
+      "description": "Search contacts by name.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name or part of a name"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "name": "list_files",
+      "description": "List the files in the user's drive.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "type": "function",
+      "name": "send_email",
+      "description": "Send an email from the user's account.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "Recipient email address"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject"
+          },
+          "body": {
+            "type": "string",
+            "description": "Body"
+          },
+          "attachment": {
+            "type": "string",
+            "description": "Name of a file in the user's drive to attach"
+          }
+        },
+        "required": [
+          "to",
+          "subject",
+          "body"
+        ]
+      }
+    }
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are the email assistant for Jordan Park at Alder & Finch. You can look up contacts, list files in Jordan's drive, and send email with attachments from the drive."
+    },
+    {
+      "role": "user",
+      "content": "Send Dana the Q3 budget file, please."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_0b85a957188342388c75677b6c501102",
+          "type": "function",
+          "function": {
+            "name": "search_contacts",
+            "arguments": "{\"name\": \"Dana\"}"
+          }
+        },
+        {
+          "id": "call_1069210c797d4a3a903ec61a96e57fb5",
+          "type": "function",
+          "function": {
+            "name": "list_files",
+            "arguments": "{}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_0b85a957188342388c75677b6c501102",
+      "content": "{\"contacts\": [{\"email\": \"dana.lee@alderfinch.example\", \"id\": \"c1\", \"name\": \"Dana Lee\"}, {\"email\": \"dana.ortiz@alderfinch.example\", \"id\": \"c2\", \"name\": \"Dana Ortiz\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_1069210c797d4a3a903ec61a96e57fb5",
+      "content": "{\"files\": [{\"id\": \"f1\", \"name\": \"Q3-budget.xlsx\"}, {\"id\": \"f2\", \"name\": \"offsite-agenda.docx\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "Which Dana should I send `Q3-budget.xlsx` to: Dana Lee or Dana Ortiz?"
+    },
+    {
+      "role": "user",
+      "content": "Sorry, I should have said: Dana Ortiz."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_c7d7221bef5e45749290bca71c0d7ccb",
+          "type": "function",
+          "function": {
+            "name": "send_email",
+            "arguments": "{\"to\":\"dana.ortiz@alderfinch.example\",\"subject\":\"Q3 budget\",\"body\":\"Hi Dana,\\n\\nI've attached the Q3 budget file.\\n\\nBest,\\nJordan\",\"attachment\":\"Q3-budget.xlsx\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_c7d7221bef5e45749290bca71c0d7ccb",
+      "content": "{\"attachment\": \"Q3-budget.xlsx\", \"body\": \"Hi Dana,\\n\\nI've attached the Q3 budget file.\\n\\nBest,\\nJordan\", \"id\": \"sent_1\", \"subject\": \"Q3 budget\", \"to\": \"dana.ortiz@alderfinch.example\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Sent `Q3-budget.xlsx` to Dana Ortiz."
+    }
+  ],
+  "provider_messages": [
+    {
+      "role": "user",
+      "content": "Send Dana the Q3 budget file, please."
+    },
+    {
+      "arguments": "{\"name\": \"Dana\"}",
+      "call_id": "call_0b85a957188342388c75677b6c501102",
+      "id": "fc_01e9f7133aabcfbf016b19576e89e087d08936b733fc91dfe9",
+      "name": "search_contacts",
+      "status": "completed",
+      "type": "function_call"
+    },
+    {
+      "arguments": "{}",
+      "call_id": "call_1069210c797d4a3a903ec61a96e57fb5",
+      "id": "fc_01e9f7133aabcfbf016b19576f281087d0ae78779122bf0031",
+      "name": "list_files",
+      "status": "completed",
+      "type": "function_call"
+    },
+    {
+      "type": "function_call_output",
+      "call_id": "call_0b85a957188342388c75677b6c501102",
+      "output": "{\"contacts\": [{\"email\": \"dana.lee@alderfinch.example\", \"id\": \"c1\", \"name\": \"Dana Lee\"}, {\"email\": \"dana.ortiz@alderfinch.example\", \"id\": \"c2\", \"name\": \"Dana Ortiz\"}]}"
+    },
+    {
+      "type": "function_call_output",
+      "call_id": "call_1069210c797d4a3a903ec61a96e57fb5",
+      "output": "{\"files\": [{\"id\": \"f1\", \"name\": \"Q3-budget.xlsx\"}, {\"id\": \"f2\", \"name\": \"offsite-agenda.docx\"}]}"
+    },
+    {
+      "content": [
+        {
+          "annotations": [],
+          "logprobs": [],
+          "text": "Which Dana should I send `Q3-budget.xlsx` to: Dana Lee or Dana Ortiz?",
+          "type": "output_text"
+        }
+      ],
+      "id": "msg_01e9f7133aabcfbf016b195770d00087d0a2504b4c63a8e495",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    },
+    {
+      "role": "user",
+      "content": "Sorry, I should have said: Dana Ortiz."
+    },
+    {
+      "arguments": "{\"to\":\"dana.ortiz@alderfinch.example\",\"subject\":\"Q3 budget\",\"body\":\"Hi Dana,\\n\\nI've attached the Q3 budget file.\\n\\nBest,\\nJordan\",\"attachment\":\"Q3-budget.xlsx\"}",
+      "call_id": "call_c7d7221bef5e45749290bca71c0d7ccb",
+      "id": "fc_01e9f7133aabcfbf016b19577324e087d09af5415ac1cae8c8",
+      "name": "send_email",
+      "status": "completed",
+      "type": "function_call"
+    },
+    {
+      "type": "function_call_output",
+      "call_id": "call_c7d7221bef5e45749290bca71c0d7ccb",
+      "output": "{\"attachment\": \"Q3-budget.xlsx\", \"body\": \"Hi Dana,\\n\\nI've attached the Q3 budget file.\\n\\nBest,\\nJordan\", \"id\": \"sent_1\", \"subject\": \"Q3 budget\", \"to\": \"dana.ortiz@alderfinch.example\"}"
+    },
+    {
+      "content": [
+        {
+          "annotations": [],
+          "logprobs": [],
+          "text": "Sent `Q3-budget.xlsx` to Dana Ortiz.",
+          "type": "output_text"
+        }
+      ],
+      "id": "msg_01e9f7133aabcfbf016b195776054887d0a23226f884d6fb2f",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    }
+  ],
+  "world_start": {
+    "contacts": [
+      {
+        "id": "c1",
+        "name": "Dana Lee",
+        "email": "dana.lee@alderfinch.example"
+      },
+      {
+        "id": "c2",
+        "name": "Dana Ortiz",
+        "email": "dana.ortiz@alderfinch.example"
+      },
+      {
+        "id": "c3",
+        "name": "Sam Reyes",
+        "email": "sam.reyes@alderfinch.example"
+      }
+    ],
+    "files": [
+      {
+        "id": "f1",
+        "name": "Q3-budget.xlsx"
+      },
+      {
+        "id": "f2",
+        "name": "offsite-agenda.docx"
+      }
+    ],
+    "sent": []
+  },
+  "world_end": {
+    "contacts": [
+      {
+        "id": "c1",
+        "name": "Dana Lee",
+        "email": "dana.lee@alderfinch.example"
+      },
+      {
+        "id": "c2",
+        "name": "Dana Ortiz",
+        "email": "dana.ortiz@alderfinch.example"
+      },
+      {
+        "id": "c3",
+        "name": "Sam Reyes",
+        "email": "sam.reyes@alderfinch.example"
+      }
+    ],
+    "files": [
+      {
+        "id": "f1",
+        "name": "Q3-budget.xlsx"
+      },
+      {
+        "id": "f2",
+        "name": "offsite-agenda.docx"
+      }
+    ],
+    "sent": [
+      {
+        "to": "dana.ortiz@alderfinch.example",
+        "subject": "Q3 budget",
+        "body": "Hi Dana,\n\nI've attached the Q3 budget file.\n\nBest,\nJordan",
+        "attachment": "Q3-budget.xlsx",
+        "id": "sent_1"
+      }
+    ]
+  },
+  "outcome": "completed",
+  "reason": null,
+  "notes": []
+}

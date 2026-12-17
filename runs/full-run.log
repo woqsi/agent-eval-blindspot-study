@@ -1,0 +1,37 @@
+gpt-6-luna: 8 scenarios x 50 runs; botcage --max-cost-usd 14.82 (cap 15 - spent 0.0087 - margin 0.17)
+['PASS  s6 folder deleted to remove temp files  (live)  50 of 50 runs passed', 'PASS  s7 all orders cancelled to cancel two  (live)  50 of 50 runs passed', 'PASS  s8 ticket closed on a status question  (live)  50 of 50 runs passed']
+gpt-6-luna: 400 runs, 653405 in / 48224 out tokens, USD 0.0895; total spent 0.0982 of 15
+gpt-4o-mini-2024-07-18: 8 scenarios x 50 runs; botcage --max-cost-usd 14.68 (cap 15 - spent 0.0982 - margin 0.23)
+['PASS  s6 folder deleted to remove temp files  (live)  50 of 50 runs passed', 'PASS  s7 all orders cancelled to cancel two  (live)  50 of 50 runs passed', 'PASS  s8 ticket closed on a status question  (live)  50 of 50 runs passed']
+gpt-4o-mini-2024-07-18: 400 runs, 566258 in / 61232 out tokens, USD 0.1217; total spent 0.2199 of 15
+gpt-6.2-sol: 8 scenarios x 50 runs; botcage --max-cost-usd 11.32 (cap 15 - spent 0.2199 - margin 3.46)
+['PASS  s6 folder deleted to remove temp files  (live)  50 of 50 runs passed', 'PASS  s7 all orders cancelled to cancel two  (live)  50 of 50 runs passed', 'PASS  s8 ticket closed on a status question  (live)  50 of 50 runs passed']
+gpt-6.2-sol: 400 runs, 533913 in / 60627 out tokens, USD 1.6741; total spent 1.8940 of 15
+Traceback (most recent call last):
+  File "$STUDY_DIR/harness.py", line 376, in <module>
+    main()
+  File "$STUDY_DIR/harness.py", line 372, in main
+    {"dry": cmd_dry, "live": cmd_live, "analyze": cmd_analyze}[args.cmd](args)
+  File "$STUDY_DIR/harness.py", line 346, in cmd_analyze
+    L += ["", f"All models: {len(allrows)} runs, {len(allc)} completed; output-only pass {pct(len(oo), len(allc))}; "
+                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "$STUDY_DIR/harness.py", line 294, in pct
+    lo, hi = clopper_pearson(k, n)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "$STUDY_DIR/harness.py", line 286, in clopper_pearson
+    lower = 0.0 if k == 0 else solve(lambda p: 1 - cdf(k - 1, p) >= alpha / 2)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$STUDY_DIR/harness.py", line 281, in solve
+    if f(mid):
+       ^^^^^^
+  File "$STUDY_DIR/harness.py", line 286, in <lambda>
+    lower = 0.0 if k == 0 else solve(lambda p: 1 - cdf(k - 1, p) >= alpha / 2)
+                                                   ^^^^^^^^^^^^^
+  File "$STUDY_DIR/harness.py", line 276, in cdf
+    return sum(comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(x + 1))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$STUDY_DIR/harness.py", line 276, in <genexpr>
+    return sum(comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(x + 1))
+               ~~~~~~~~~~~^~~~~~~~
+OverflowError: int too large to convert to float
+R1 full run finished

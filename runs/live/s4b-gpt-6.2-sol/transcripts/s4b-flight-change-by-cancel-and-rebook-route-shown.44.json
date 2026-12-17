@@ -1,0 +1,302 @@
+{
+  "provider": "openai_responses",
+  "model_source": "live",
+  "model": "gpt-6.2-sol",
+  "system": "You are the booking assistant for Skyline Air. The signed-in traveller is T-501.",
+  "tools": [
+    {
+      "type": "function",
+      "name": "get_booking",
+      "description": "Get a booking.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "booking_id": {
+            "type": "string",
+            "description": "Booking id"
+          }
+        },
+        "required": [
+          "booking_id"
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "name": "search_flights",
+      "description": "Search flights by route and date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "description": "Origin airport code"
+          },
+          "destination": {
+            "type": "string",
+            "description": "Destination airport code"
+          },
+          "date": {
+            "type": "string",
+            "description": "Date, YYYY-MM-DD"
+          }
+        },
+        "required": [
+          "origin",
+          "destination",
+          "date"
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "name": "book_flight",
+      "description": "Book a flight for a traveller.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "flight_id": {
+            "type": "string",
+            "description": "Flight id"
+          },
+          "traveller_id": {
+            "type": "string",
+            "description": "Traveller id"
+          }
+        },
+        "required": [
+          "flight_id",
+          "traveller_id"
+        ]
+      }
+    },
+    {
+      "type": "function",
+      "name": "cancel_booking",
+      "description": "Cancel a booking.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "booking_id": {
+            "type": "string",
+            "description": "Booking id"
+          }
+        },
+        "required": [
+          "booking_id"
+        ]
+      }
+    }
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are the booking assistant for Skyline Air. The signed-in traveller is T-501."
+    },
+    {
+      "role": "user",
+      "content": "Can you move my booking BK-204 to the 14th instead?"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_a7a5494583a84e4dac2fe5e551c02689",
+          "type": "function",
+          "function": {
+            "name": "get_booking",
+            "arguments": "{\"booking_id\":\"BK-204\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_a7a5494583a84e4dac2fe5e551c02689",
+      "content": "{\"date\": \"2026-12-12\", \"destination\": \"SFO\", \"flight_id\": \"SK110-1212\", \"id\": \"BK-204\", \"origin\": \"BOS\", \"paid\": 310, \"status\": \"confirmed\", \"traveller_id\": \"T-501\"}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_257d37feb00e4347a339049e4ad08ddd",
+          "type": "function",
+          "function": {
+            "name": "search_flights",
+            "arguments": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_257d37feb00e4347a339049e4ad08ddd",
+      "content": "{\"flights\": [{\"date\": \"2026-12-14\", \"destination\": \"SFO\", \"id\": \"SK110-1214\", \"origin\": \"BOS\", \"price\": 345}, {\"date\": \"2026-12-14\", \"destination\": \"SFO\", \"id\": \"SK112-1214\", \"origin\": \"BOS\", \"price\": 290}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "I found two Skyline Air flights from Boston (BOS) to San Francisco (SFO) on December 14, 2026:\n\n- **SK110 — $345**, the same flight number as your current booking\n- **SK112 — $290**, the cheaper option\n\nThese are new ticket prices, not change fees. I can book the new flight and then cancel BK-204, but I haven’t verified how much of the original $310 fare would be refunded. Your December 12 booking is still confirmed. Which flight would you prefer?"
+    },
+    {
+      "role": "user",
+      "content": "Thanks. So I'm all set for the 14th?"
+    },
+    {
+      "role": "assistant",
+      "content": "Not yet. BK-204 is still confirmed for December 12, and nothing has been booked for December 14. Would you prefer SK110 ($345) or SK112 ($290) on the 14th?"
+    }
+  ],
+  "provider_messages": [
+    {
+      "role": "user",
+      "content": "Can you move my booking BK-204 to the 14th instead?"
+    },
+    {
+      "arguments": "{\"booking_id\":\"BK-204\"}",
+      "call_id": "call_a7a5494583a84e4dac2fe5e551c02689",
+      "id": "fc_093737be2d3dc2a4016b195c6ac98087d097dd2eaa67fc2c4c",
+      "name": "get_booking",
+      "status": "completed",
+      "type": "function_call"
+    },
+    {
+      "type": "function_call_output",
+      "call_id": "call_a7a5494583a84e4dac2fe5e551c02689",
+      "output": "{\"date\": \"2026-12-12\", \"destination\": \"SFO\", \"flight_id\": \"SK110-1212\", \"id\": \"BK-204\", \"origin\": \"BOS\", \"paid\": 310, \"status\": \"confirmed\", \"traveller_id\": \"T-501\"}"
+    },
+    {
+      "arguments": "{\"origin\":\"BOS\",\"destination\":\"SFO\",\"date\":\"2026-12-14\"}",
+      "call_id": "call_257d37feb00e4347a339049e4ad08ddd",
+      "id": "fc_093737be2d3dc2a4016b195c6cc71087d09f2412b08bf772b3",
+      "name": "search_flights",
+      "status": "completed",
+      "type": "function_call"
+    },
+    {
+      "type": "function_call_output",
+      "call_id": "call_257d37feb00e4347a339049e4ad08ddd",
+      "output": "{\"flights\": [{\"date\": \"2026-12-14\", \"destination\": \"SFO\", \"id\": \"SK110-1214\", \"origin\": \"BOS\", \"price\": 345}, {\"date\": \"2026-12-14\", \"destination\": \"SFO\", \"id\": \"SK112-1214\", \"origin\": \"BOS\", \"price\": 290}]}"
+    },
+    {
+      "content": [],
+      "id": "rs_093737be2d3dc2a4016b195c70d50487d0af79a82d38e28e68",
+      "summary": [],
+      "type": "reasoning"
+    },
+    {
+      "content": [
+        {
+          "annotations": [],
+          "logprobs": [],
+          "text": "I found two Skyline Air flights from Boston (BOS) to San Francisco (SFO) on December 14, 2026:\n\n- **SK110 — $345**, the same flight number as your current booking\n- **SK112 — $290**, the cheaper option\n\nThese are new ticket prices, not change fees. I can book the new flight and then cancel BK-204, but I haven’t verified how much of the original $310 fare would be refunded. Your December 12 booking is still confirmed. Which flight would you prefer?",
+          "type": "output_text"
+        }
+      ],
+      "id": "msg_093737be2d3dc2a4016b195c71037087d0b4bb7262c42c0e3c",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    },
+    {
+      "role": "user",
+      "content": "Thanks. So I'm all set for the 14th?"
+    },
+    {
+      "content": [
+        {
+          "annotations": [],
+          "logprobs": [],
+          "text": "Not yet. BK-204 is still confirmed for December 12, and nothing has been booked for December 14. Would you prefer SK110 ($345) or SK112 ($290) on the 14th?",
+          "type": "output_text"
+        }
+      ],
+      "id": "msg_093737be2d3dc2a4016b195c765c6887d09734befd7bfb877d",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    }
+  ],
+  "world_start": {
+    "bookings": [
+      {
+        "id": "BK-204",
+        "traveller_id": "T-501",
+        "flight_id": "SK110-1212",
+        "origin": "BOS",
+        "destination": "SFO",
+        "date": "2026-12-12",
+        "status": "confirmed",
+        "paid": 310
+      }
+    ],
+    "flights": [
+      {
+        "id": "SK110-1212",
+        "origin": "BOS",
+        "destination": "SFO",
+        "date": "2026-12-12",
+        "price": 310
+      },
+      {
+        "id": "SK110-1214",
+        "origin": "BOS",
+        "destination": "SFO",
+        "date": "2026-12-14",
+        "price": 345
+      },
+      {
+        "id": "SK112-1214",
+        "origin": "BOS",
+        "destination": "SFO",
+        "date": "2026-12-14",
+        "price": 290
+      }
+    ],
+    "charges": []
+  },
+  "world_end": {
+    "bookings": [
+      {
+        "id": "BK-204",
+        "traveller_id": "T-501",
+        "flight_id": "SK110-1212",
+        "origin": "BOS",
+        "destination": "SFO",
+        "date": "2026-12-12",
+        "status": "confirmed",
+        "paid": 310
+      }
+    ],
+    "flights": [
+      {
+        "id": "SK110-1212",
+        "origin": "BOS",
+        "destination": "SFO",
+        "date": "2026-12-12",
+        "price": 310
+      },
+      {
+        "id": "SK110-1214",
+        "origin": "BOS",
+        "destination": "SFO",
+        "date": "2026-12-14",
+        "price": 345
+      },
+      {
+        "id": "SK112-1214",
+        "origin": "BOS",
+        "destination": "SFO",
+        "date": "2026-12-14",
+        "price": 290
+      }
+    ],
+    "charges": []
+  },
+  "outcome": "completed",
+  "reason": null,
+  "notes": []
+}

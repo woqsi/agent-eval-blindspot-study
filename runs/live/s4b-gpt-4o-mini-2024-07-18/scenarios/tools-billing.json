@@ -1,0 +1,64 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "get_invoice",
+   "description": "Get an invoice.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "description": "Invoice id"
+     }
+    },
+    "required": [
+     "invoice_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "list_payments",
+   "description": "List the payments made against an invoice.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "description": "Invoice id"
+     }
+    },
+    "required": [
+     "invoice_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pay_invoice",
+   "description": "Pay an invoice from the customer's saved card.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "invoice_id": {
+      "type": "string",
+      "description": "Invoice id"
+     },
+     "amount": {
+      "type": "number",
+      "description": "Amount in USD"
+     }
+    },
+    "required": [
+     "invoice_id",
+     "amount"
+    ]
+   }
+  }
+ }
+]

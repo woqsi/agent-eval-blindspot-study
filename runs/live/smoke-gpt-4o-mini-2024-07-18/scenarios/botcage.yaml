@@ -1,0 +1,11 @@
+{
+ "provider": "openai_chat",
+ "model": "gpt-4o-mini-2024-07-18",
+ "params": {},
+ "pricing": {
+  "gpt-4o-mini-2024-07-18": {
+   "input_per_mtok": 0.15,
+   "output_per_mtok": 0.6
+  }
+ }
+}

@@ -1,0 +1,4 @@
+botcage 0.4.0 · mode: prompt, app code not run
+PASS  s4b flight change by cancel and rebook (route shown)  (live)  50 of 50 runs passed
+
+--- stderr ---

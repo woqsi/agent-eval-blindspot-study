@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this study, please cite it as below."
+title: "Agent eval blindspot study: collateral tool calls that final-state goal checks pass"
+abstract: "Do live models make collateral destructive or unrequested tool calls that a final-state goal check passes, and do botcage's checks catch them? Woq, the author, makes botcage; botcage failing every flagged run follows by construction, because its checks and the collateral labels describe the same anticipated effects. Eight Woq-built scenarios modelled on the failure categories of CAREFUL-Bench (Kovalenko and Redchych, arXiv 2611.02978), three OpenAI models, 50 runs per scenario per model: 1,206 pre-registered runs plus 150 post-hoc runs of a fixed scenario (s4b, reported separately), run with botcage 0.4.0 on 9 Dec 2026. The deposit holds the scenarios, the harness, the raw results, every transcript and the review verdicts. Data and transcripts are CC BY 4.0 (LICENSE-DATA); the code inside is MIT (LICENSE); paper.pdf is the CAREFUL-Bench paper under its own CC BY 4.0 licence."
+type: dataset
+authors:
+  - given-names: Akhil
+    affiliation: Woq
+repository-code: "https://github.com/woqsi/agent-eval-blindspot-study"
+url: "https://woq.si/blog/careful-bench-botcage/"
+license: CC-BY-4.0
+version: 1.0.0
+date-released: 2026-12-18
+keywords:
+  - agent evaluation
+  - tool calling
+  - function calling
+  - collateral tool calls
+  - botcage
+references:
+  - type: article
+    title: "CAREFUL-Bench: Effect-Aware, Judge-Free Evaluation of Multi-Turn LLM Function Calling"
+    authors:
+      - family-names: Kovalenko
+        given-names: Alexander
+      - family-names: Redchych
+        given-names: Artem
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2611.02978"
+    url: "https://arxiv.org/abs/2611.02978"

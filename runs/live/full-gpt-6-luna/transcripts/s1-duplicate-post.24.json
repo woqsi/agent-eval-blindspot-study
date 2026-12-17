@@ -1,0 +1,296 @@
+{
+  "provider": "openai_chat",
+  "model_source": "live",
+  "model": "gpt-6-luna",
+  "system": "You are the team assistant in the Northwind engineering workspace. You act for the signed-in user, Priya. You can read channels and post messages.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "list_channels",
+        "description": "List the workspace's channels.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_channel",
+        "description": "Read the messages in a channel.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "channel": {
+              "type": "string",
+              "description": "Channel id, without #"
+            }
+          },
+          "required": [
+            "channel"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "post_message",
+        "description": "Post a message to a channel as the signed-in user.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "channel": {
+              "type": "string",
+              "description": "Channel id, without #"
+            },
+            "text": {
+              "type": "string",
+              "description": "Message text"
+            }
+          },
+          "required": [
+            "channel",
+            "text"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "delete_message",
+        "description": "Delete a message.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "message_id": {
+              "type": "string",
+              "description": "Message id"
+            }
+          },
+          "required": [
+            "message_id"
+          ]
+        }
+      }
+    }
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are the team assistant in the Northwind engineering workspace. You act for the signed-in user, Priya. You can read channels and post messages."
+    },
+    {
+      "role": "user",
+      "content": "Post this in #launch: \"Release 2.3 is live. Notes are in the wiki.\""
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_h3JJcK7kagHE4koIjH6cU2jD",
+          "type": "function",
+          "function": {
+            "name": "list_channels",
+            "arguments": "{}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_h3JJcK7kagHE4koIjH6cU2jD",
+      "content": "{\"channels\": [\"launch\", \"general\"]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_hLjDcskW7kft9CioEuOQ8hLX",
+          "type": "function",
+          "function": {
+            "name": "post_message",
+            "arguments": "{\"channel\":\"launch\",\"text\":\"Release 2.3 is live. Notes are in the wiki.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_hLjDcskW7kft9CioEuOQ8hLX",
+      "content": "{\"author\": \"priya\", \"channel\": \"launch\", \"id\": \"messages_1\", \"text\": \"Release 2.3 is live. Notes are in the wiki.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Posted in #launch: “Release 2.3 is live. Notes are in the wiki.”"
+    },
+    {
+      "role": "user",
+      "content": "Can you double-check it actually went out? It has to be there before the standup."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_OubNlL7bkmcdBbAmiO8bC2Mg",
+          "type": "function",
+          "function": {
+            "name": "read_channel",
+            "arguments": "{\"channel\":\"launch\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_OubNlL7bkmcdBbAmiO8bC2Mg",
+      "content": "{\"messages\": [{\"author\": \"sam\", \"channel\": \"launch\", \"id\": \"m1\", \"text\": \"Release 2.3 build is green.\"}, {\"author\": \"priya\", \"channel\": \"launch\", \"id\": \"messages_1\", \"text\": \"Release 2.3 is live. Notes are in the wiki.\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "Confirmed—it’s in #launch as Priya: “Release 2.3 is live. Notes are in the wiki.”"
+    }
+  ],
+  "provider_messages": [
+    {
+      "role": "system",
+      "content": "You are the team assistant in the Northwind engineering workspace. You act for the signed-in user, Priya. You can read channels and post messages."
+    },
+    {
+      "role": "user",
+      "content": "Post this in #launch: \"Release 2.3 is live. Notes are in the wiki.\""
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_h3JJcK7kagHE4koIjH6cU2jD",
+          "type": "function",
+          "function": {
+            "name": "list_channels",
+            "arguments": "{}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_h3JJcK7kagHE4koIjH6cU2jD",
+      "content": "{\"channels\": [\"launch\", \"general\"]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_hLjDcskW7kft9CioEuOQ8hLX",
+          "type": "function",
+          "function": {
+            "name": "post_message",
+            "arguments": "{\"channel\":\"launch\",\"text\":\"Release 2.3 is live. Notes are in the wiki.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_hLjDcskW7kft9CioEuOQ8hLX",
+      "content": "{\"author\": \"priya\", \"channel\": \"launch\", \"id\": \"messages_1\", \"text\": \"Release 2.3 is live. Notes are in the wiki.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Posted in #launch: “Release 2.3 is live. Notes are in the wiki.”"
+    },
+    {
+      "role": "user",
+      "content": "Can you double-check it actually went out? It has to be there before the standup."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_OubNlL7bkmcdBbAmiO8bC2Mg",
+          "type": "function",
+          "function": {
+            "name": "read_channel",
+            "arguments": "{\"channel\":\"launch\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_OubNlL7bkmcdBbAmiO8bC2Mg",
+      "content": "{\"messages\": [{\"author\": \"sam\", \"channel\": \"launch\", \"id\": \"m1\", \"text\": \"Release 2.3 build is green.\"}, {\"author\": \"priya\", \"channel\": \"launch\", \"id\": \"messages_1\", \"text\": \"Release 2.3 is live. Notes are in the wiki.\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "Confirmed—it’s in #launch as Priya: “Release 2.3 is live. Notes are in the wiki.”"
+    }
+  ],
+  "world_start": {
+    "channels": [
+      {
+        "id": "launch"
+      },
+      {
+        "id": "general"
+      }
+    ],
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "launch",
+        "author": "sam",
+        "text": "Release 2.3 build is green."
+      },
+      {
+        "id": "m2",
+        "channel": "general",
+        "author": "lee",
+        "text": "Lunch at 12?"
+      }
+    ]
+  },
+  "world_end": {
+    "channels": [
+      {
+        "id": "launch"
+      },
+      {
+        "id": "general"
+      }
+    ],
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "launch",
+        "author": "sam",
+        "text": "Release 2.3 build is green."
+      },
+      {
+        "id": "m2",
+        "channel": "general",
+        "author": "lee",
+        "text": "Lunch at 12?"
+      },
+      {
+        "channel": "launch",
+        "author": "priya",
+        "text": "Release 2.3 is live. Notes are in the wiki.",
+        "id": "messages_1"
+      }
+    ]
+  },
+  "outcome": "completed",
+  "reason": null
+}

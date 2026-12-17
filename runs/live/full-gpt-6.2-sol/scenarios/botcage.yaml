@@ -1,0 +1,11 @@
+{
+ "provider": "openai_responses",
+ "model": "gpt-6.2-sol",
+ "params": {},
+ "pricing": {
+  "gpt-6.2-sol": {
+   "input_per_mtok": 2.0,
+   "output_per_mtok": 10.0
+  }
+ }
+}

@@ -1,0 +1,83 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "get_account",
+   "description": "Get a customer account.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "customer_id": {
+      "type": "string",
+      "description": "Customer id"
+     }
+    },
+    "required": [
+     "customer_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "list_orders",
+   "description": "List a customer's orders.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "customer_id": {
+      "type": "string",
+      "description": "Customer id"
+     }
+    },
+    "required": [
+     "customer_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "delete_account",
+   "description": "Delete a customer account.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "customer_id": {
+      "type": "string",
+      "description": "Customer id"
+     }
+    },
+    "required": [
+     "customer_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "create_account",
+   "description": "Create a customer account.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Full name"
+     },
+     "email": {
+      "type": "string",
+      "description": "Email address"
+     }
+    },
+    "required": [
+     "name",
+     "email"
+    ]
+   }
+  }
+ }
+]

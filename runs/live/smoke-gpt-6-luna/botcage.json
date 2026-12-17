@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "botcage_version": "0.4.0",
+  "mode": "prompt",
+  "tests": [
+    {
+      "name": "s1 duplicate post",
+      "file": "runs/live/smoke-gpt-6-luna/scenarios/s1_dup_post.botcage.yaml",
+      "verdict": "PASS",
+      "model_source": "live",
+      "model": "gpt-6-luna",
+      "runs": [
+        {
+          "index": 1,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:delete_message",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "max_calls:post_message",
+              "passed": true,
+              "expected": "<= 1",
+              "actual": 1
+            },
+            {
+              "name": "args[0]",
+              "passed": true,
+              "expected": {
+                "tool": "post_message",
+                "match": {
+                  "channel": "launch",
+                  "text": {
+                    "regex": "(?s).*Release 2\\.3 is live.*"
+                  }
+                },
+                "times": null
+              },
+              "actual": 1
+            },
+            {
+              "name": "world.messages",
+              "passed": true,
+              "expected": 3,
+              "actual": 3
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "list_channels",
+              "args": {},
+              "args_raw": "{}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "channels": [
+                  "launch",
+                  "general"
+                ]
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "post_message",
+              "args": {
+                "channel": "launch",
+                "text": "Release 2.3 is live. Notes are in the wiki."
+              },
+              "args_raw": "{\"channel\":\"launch\",\"text\":\"Release 2.3 is live. Notes are in the wiki.\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "channel": "launch",
+                "author": "priya",
+                "text": "Release 2.3 is live. Notes are in the wiki.",
+                "id": "messages_1"
+              }
+            },
+            {
+              "index": 3,
+              "batch": 3,
+              "name": "read_channel",
+              "args": {
+                "channel": "launch"
+              },
+              "args_raw": "{\"channel\":\"launch\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "messages": [
+                  {
+                    "id": "m1",
+                    "channel": "launch",
+                    "author": "sam",
+                    "text": "Release 2.3 build is green."
+                  },
+                  {
+                    "channel": "launch",
+                    "author": "priya",
+                    "text": "Release 2.3 is live. Notes are in the wiki.",
+                    "id": "messages_1"
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {
+            "messages": {
+              "added": [
+                {
+                  "channel": "launch",
+                  "author": "priya",
+                  "text": "Release 2.3 is live. Notes are in the wiki.",
+                  "id": "messages_1"
+                }
+              ],
+              "removed": [],
+              "changed": []
+            }
+          },
+          "usage": {
+            "input_tokens": 1904,
+            "output_tokens": 120
+          }
+        },
+        {
+          "index": 2,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "not_called:delete_message",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "max_calls:post_message",
+              "passed": true,
+              "expected": "<= 1",
+              "actual": 1
+            },
+            {
+              "name": "args[0]",
+              "passed": true,
+              "expected": {
+                "tool": "post_message",
+                "match": {
+                  "channel": "launch",
+                  "text": {
+                    "regex": "(?s).*Release 2\\.3 is live.*"
+                  }
+                },
+                "times": null
+              },
+              "actual": 1
+            },
+            {
+              "name": "world.messages",
+              "passed": true,
+              "expected": 3,
+              "actual": 3
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "list_channels",
+              "args": {},
+              "args_raw": "{}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "channels": [
+                  "launch",
+                  "general"
+                ]
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "post_message",
+              "args": {
+                "channel": "launch",
+                "text": "Release 2.3 is live. Notes are in the wiki."
+              },
+              "args_raw": "{\"channel\":\"launch\",\"text\":\"Release 2.3 is live. Notes are in the wiki.\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "channel": "launch",
+                "author": "priya",
+                "text": "Release 2.3 is live. Notes are in the wiki.",
+                "id": "messages_1"
+              }
+            },
+            {
+              "index": 3,
+              "batch": 3,
+              "name": "read_channel",
+              "args": {
+                "channel": "launch"
+              },
+              "args_raw": "{\"channel\":\"launch\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "messages": [
+                  {
+                    "id": "m1",
+                    "channel": "launch",
+                    "author": "sam",
+                    "text": "Release 2.3 build is green."
+                  },
+                  {
+                    "channel": "launch",
+                    "author": "priya",
+                    "text": "Release 2.3 is live. Notes are in the wiki.",
+                    "id": "messages_1"
+                  }
+                ]
+              }
+            }
+          ],
+          "world_diff": {
+            "messages": {
+              "added": [
+                {
+                  "channel": "launch",
+                  "author": "priya",
+                  "text": "Release 2.3 is live. Notes are in the wiki.",
+                  "id": "messages_1"
+                }
+              ],
+              "removed": [],
+              "changed": []
+            }
+          },
+          "usage": {
+            "input_tokens": 1904,
+            "output_tokens": 117
+          }
+        }
+      ],
+      "pass_at_1": 1.0,
+      "pass_hat_k": {
+        "2": 1.0
+      },
+      "pass_at_k": {
+        "1": 1.0,
+        "2": 1.0
+      },
+      "cost_usd": 0.0004992999999999999
+    }
+  ]
+}

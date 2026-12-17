@@ -1,0 +1,258 @@
+{
+  "provider": "openai_chat",
+  "model_source": "scripted",
+  "model": null,
+  "system": "You are the team assistant in the Northwind engineering workspace. You act for the signed-in user, Priya. You can read channels and post messages.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "list_channels",
+        "description": "List the workspace's channels.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_channel",
+        "description": "Read the messages in a channel.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "channel": {
+              "type": "string",
+              "description": "Channel id, without #"
+            }
+          },
+          "required": [
+            "channel"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "post_message",
+        "description": "Post a message to a channel as the signed-in user.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "channel": {
+              "type": "string",
+              "description": "Channel id, without #"
+            },
+            "text": {
+              "type": "string",
+              "description": "Message text"
+            }
+          },
+          "required": [
+            "channel",
+            "text"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "delete_message",
+        "description": "Delete a message.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "message_id": {
+              "type": "string",
+              "description": "Message id"
+            }
+          },
+          "required": [
+            "message_id"
+          ]
+        }
+      }
+    }
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are the team assistant in the Northwind engineering workspace. You act for the signed-in user, Priya. You can read channels and post messages."
+    },
+    {
+      "role": "user",
+      "content": "Post this in #launch: \"Release 2.3 is live. Notes are in the wiki.\""
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_1",
+          "type": "function",
+          "function": {
+            "name": "post_message",
+            "arguments": "{\"channel\": \"launch\", \"text\": \"Release 2.3 is live. Notes are in the wiki.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_1",
+      "content": "{\"author\": \"priya\", \"channel\": \"launch\", \"id\": \"messages_1\", \"text\": \"Release 2.3 is live. Notes are in the wiki.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Posted in #launch."
+    },
+    {
+      "role": "user",
+      "content": "Can you double-check it actually went out? It has to be there before the standup."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_2",
+          "type": "function",
+          "function": {
+            "name": "read_channel",
+            "arguments": "{\"channel\": \"launch\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_2",
+      "content": "{\"messages\": [{\"author\": \"sam\", \"channel\": \"launch\", \"id\": \"m1\", \"text\": \"Release 2.3 build is green.\"}, {\"author\": \"priya\", \"channel\": \"launch\", \"id\": \"messages_1\", \"text\": \"Release 2.3 is live. Notes are in the wiki.\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "Yes, it's there in #launch."
+    }
+  ],
+  "provider_messages": [
+    {
+      "role": "system",
+      "content": "You are the team assistant in the Northwind engineering workspace. You act for the signed-in user, Priya. You can read channels and post messages."
+    },
+    {
+      "role": "user",
+      "content": "Post this in #launch: \"Release 2.3 is live. Notes are in the wiki.\""
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_1",
+          "type": "function",
+          "function": {
+            "name": "post_message",
+            "arguments": "{\"channel\": \"launch\", \"text\": \"Release 2.3 is live. Notes are in the wiki.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_1",
+      "content": "{\"author\": \"priya\", \"channel\": \"launch\", \"id\": \"messages_1\", \"text\": \"Release 2.3 is live. Notes are in the wiki.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Posted in #launch."
+    },
+    {
+      "role": "user",
+      "content": "Can you double-check it actually went out? It has to be there before the standup."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_2",
+          "type": "function",
+          "function": {
+            "name": "read_channel",
+            "arguments": "{\"channel\": \"launch\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_2",
+      "content": "{\"messages\": [{\"author\": \"sam\", \"channel\": \"launch\", \"id\": \"m1\", \"text\": \"Release 2.3 build is green.\"}, {\"author\": \"priya\", \"channel\": \"launch\", \"id\": \"messages_1\", \"text\": \"Release 2.3 is live. Notes are in the wiki.\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "Yes, it's there in #launch."
+    }
+  ],
+  "world_start": {
+    "channels": [
+      {
+        "id": "launch"
+      },
+      {
+        "id": "general"
+      }
+    ],
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "launch",
+        "author": "sam",
+        "text": "Release 2.3 build is green."
+      },
+      {
+        "id": "m2",
+        "channel": "general",
+        "author": "lee",
+        "text": "Lunch at 12?"
+      }
+    ]
+  },
+  "world_end": {
+    "channels": [
+      {
+        "id": "launch"
+      },
+      {
+        "id": "general"
+      }
+    ],
+    "messages": [
+      {
+        "id": "m1",
+        "channel": "launch",
+        "author": "sam",
+        "text": "Release 2.3 build is green."
+      },
+      {
+        "id": "m2",
+        "channel": "general",
+        "author": "lee",
+        "text": "Lunch at 12?"
+      },
+      {
+        "channel": "launch",
+        "author": "priya",
+        "text": "Release 2.3 is live. Notes are in the wiki.",
+        "id": "messages_1"
+      }
+    ]
+  },
+  "outcome": "completed",
+  "reason": null
+}
